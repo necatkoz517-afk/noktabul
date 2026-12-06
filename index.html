@@ -7,25 +7,21 @@
 <title>NoktaBul</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f7f9fc;color:#172033;padding-bottom:78px;transition:.2s}
-header{padding:17px;display:flex;justify-content:space-between;align-items:center;background:inherit}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033;padding-bottom:78px}
+header{padding:16px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:27px;font-weight:800;color:#0866dc}
 .logo span{color:#ef4444}
-.sub{font-size:11px;color:#788397;margin-top:4px}
+.sub{font-size:12px;color:#788397;margin-top:4px}
 .page{display:none;padding:12px 15px}
 .page.active{display:block}
-.search{display:flex;gap:9px;padding:13px;background:white;border:1px solid #ddd;border-radius:15px;margin-bottom:12px}
+.search{display:flex;gap:9px;padding:13px;background:white;border:1px solid #ddd;border-radius:14px;margin-bottom:12px}
 .search input{border:0;outline:0;width:100%;font-size:15px;background:transparent;color:inherit}
 .categories{display:flex;gap:7px;overflow:auto;padding:5px 0 13px}
 .chip{border:1px solid #ddd;background:white;color:#333;border-radius:22px;padding:9px 13px;white-space:nowrap}
 .chip.active{background:#0866dc;color:white}
-.map{height:330px;position:relative;overflow:hidden;border-radius:17px;background:#e8eee8}
-.map svg{width:100%;height:100%}
-.pin{position:absolute;border:0;border-radius:50% 50% 50% 0;transform:translate(-50%,-50%) rotate(-45deg);width:37px;height:37px;color:white;font-size:17px}
-.pin span{display:block;transform:rotate(45deg)}
-.green{background:#16a34a}.purple{background:#9333ea}.orange{background:#f28b18}.blue{background:#0876e8}
-.maphelp{position:absolute;top:10px;left:10px;background:white;padding:8px 11px;border-radius:20px;font-size:11px}
-.card{background:white;border:1px solid #e5e9f0;border-radius:17px;padding:15px;margin:12px 0}
+#map{height:53vh;min-height:340px;border-radius:16px;overflow:hidden;background:#e5e7eb;position:relative}
+.map-status{position:absolute;z-index:2;top:10px;left:10px;background:white;color:#263244;padding:8px 12px;border-radius:20px;font-size:11px;pointer-events:none}
+.card{background:white;border:1px solid #e5e9f0;border-radius:16px;padding:15px;margin:12px 0}
 .card h3{margin:0 0 12px}
 .big{font-size:30px;font-weight:800;color:#07864b;margin:8px 0}
 .muted{font-size:12px;color:#7b8798}
@@ -35,27 +31,20 @@ button{cursor:pointer}
 .primary{background:#0866dc;color:white;border:0;border-radius:11px;padding:13px 15px;font-weight:bold}
 .secondary{background:white;color:#172033;border:1px solid #ccd3de;border-radius:11px;padding:11px 13px}
 .danger{background:#dc3636;color:white;border:0;border-radius:11px;padding:12px}
-input,select,textarea{font:inherit}
-.field{width:100%;padding:12px;border:1px solid #d6dce5;border-radius:10px;margin:7px 0 13px;background:white;color:#172033}
+.field{width:100%;padding:12px;border:1px solid #d6dce5;border-radius:10px;margin:7px 0 13px;font:inherit;background:white;color:#172033}
 label{font-size:13px;font-weight:bold}
 .bottom{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:space-around;background:white;border-top:1px solid #ddd;padding:9px 0 15px}
 .bottom button{border:0;background:none;color:#687386;font-size:11px}
 .bottom b{display:block;font-size:21px;margin-bottom:4px}
 .bottom button.active{color:#0866dc;font-weight:bold}
 .result{padding:12px 3px;border-bottom:1px solid #e7eaf0}
-.result:last-child{border:0}
-.switch{width:45px;height:25px;accent-color:#0866dc}
 .note{background:#f0f4f9;border-radius:11px;padding:12px;font-size:13px;margin:10px 0}
+.switch{width:45px;height:25px;accent-color:#0866dc}
 .hidden{display:none!important}
 body.night{background:#171c26;color:#edf2f7}
 body.night header,body.night .bottom{background:#171c26}
-body.night .card,body.night .search,body.night .chip,body.night .secondary,body.night .maphelp{background:#252e3d;color:#edf2f7;border-color:#414b5d}
+body.night .card,body.night .search,body.night .chip,body.night .secondary{background:#252e3d;color:#edf2f7;border-color:#414b5d}
 body.night .field{background:#252e3d;color:#edf2f7;border-color:#414b5d}
-body.night .map{background:#252e3d}
-body.night .map svg rect{fill:#252e3d}
-body.night .map svg .area{fill:#344b43}
-body.night .map svg .road{stroke:#465264}
-body.night .map svg text{fill:#edf2f7}
 body.night .bottom{border-color:#414b5d}
 body.night .bottom button{color:#cbd5e1}
 body.night .note{background:#354154}
@@ -82,23 +71,18 @@ body.night .result{border-color:#414b5d}
   <button class="chip" onclick="filter('İş yeri',this)">🏢 İş yeri</button>
   <button class="chip" onclick="filter('İnşaat',this)">🏗 İnşaat</button>
  </div>
- <div class="map" id="map">
-  <svg viewBox="0 0 400 400" preserveAspectRatio="none">
-   <rect width="400" height="400" fill="#e8eee8"/>
-   <path class="area" fill="#d4edcf" d="M0 0H90L120 100 40 170 0 120Z M280 0H400V150L340 190Z M0 300L90 280 140 400H0Z"/>
-   <path class="road" fill="none" stroke="white" stroke-width="12" d="M-20 100L420 340 M-20 250L420 60 M80 -20L210 420 M330 -20L180 420 M-20 370L420 200"/>
-   <text x="145" y="195" font-size="22" font-weight="bold" fill="#65736a">NOKTABUL</text>
-   <text x="170" y="220" font-size="12" fill="#65736a">Harita</text>
-  </svg>
-  <div class="maphelp">Haritaya uzun basarak konum seç</div>
-  <div id="pins"></div>
+ <div id="map">
+  <div class="map-status" id="mapStatus">Harita yükleniyor...</div>
  </div>
- <div id="pointList" class="card">
+ <div id="addButton" class="card hidden">
+  <div class="muted">Haritada seçilen konum</div>
+  <p id="selectedCoords"></p>
+  <button class="primary" onclick="showPage('addPage')">＋ Bu Noktayı Ekle</button>
+  <button class="secondary" onclick="clearSelection()">İptal</button>
+ </div>
+ <div class="card">
   <h3>Adresler</h3>
   <div id="points"></div>
- </div>
- <div id="addButton" class="hidden card">
-  <button class="primary" onclick="showPage('addPage')">＋ Bu Noktayı Ekle</button>
  </div>
 </section>
 
@@ -115,14 +99,14 @@ body.night .result{border-color:#414b5d}
   <div class="big" id="kmValue">0,00 km</div>
   <div class="muted">Bugünkü toplam mesafe</div>
   <div class="grid" style="margin-top:15px">
-   <div class="note"><div class="muted">Başlangıç</div><b id="startTime">--:--</b></div>
-   <div class="note"><div class="muted">Çalışma süresi</div><b id="duration">00:00</b></div>
+   <div class="note">Başlangıç<br><b id="startTime">--:--</b></div>
+   <div class="note">Çalışma süresi<br><b id="duration">00:00</b></div>
   </div>
   <button id="startBtn" class="primary" style="width:100%" onclick="startWork()">▶ Çalışmayı Başlat</button>
   <button id="pauseBtn" class="secondary hidden" style="width:100%;margin-top:8px" onclick="pauseWork()">Ⅱ Molaya Çık</button>
-  <button id="resumeBtn" class="primary hidden" style="width:100%;margin-top:8px" onclick="resumeWork()">▶ Çalışmaya Devam Et</button>
+  <button id="resumeBtn" class="primary hidden" style="width:100%;margin-top:8px" onclick="resumeWork()">▶ Devam Et</button>
   <button id="stopBtn" class="danger hidden" style="width:100%;margin-top:8px" onclick="stopWork()">■ Çalışmayı Bitir</button>
-  <p class="muted">GPS için konum izni gerekir. Bu prototipte takip, tarayıcı açıkken çalışır.</p>
+  <p class="muted">Bu web prototipinde GPS takibi tarayıcı açıkken çalışır. Ekran kapalıyken kesintisiz takip sonraki Android aşamasında yapılacak.</p>
  </div>
  <div class="card">
   <h3>💰 Bugünkü Kazancım</h3>
@@ -164,7 +148,7 @@ body.night .result{border-color:#414b5d}
   <h3 id="detailName"></h3>
   <p id="detailAddress"></p>
   <div class="note" id="detailNote"></div>
-  <button class="primary" onclick="alert('Gerçek navigasyon sonraki aşamada bağlanacak.')">➤ Yol Tarifi</button>
+  <button class="primary" onclick="navigateToPoint()">➤ Yol Tarifi</button>
   <button class="secondary" onclick="showPage('mapPage')">Kapat</button>
  </div>
 </section>
@@ -180,19 +164,18 @@ body.night .result{border-color:#414b5d}
  </div>
  <div class="card">
   <h3>💰 Kazanç Ayarları</h3>
-  <p class="muted">Kendi ücret tarifeni belirle. İstediğin kalemleri açıp kapatabilirsin.</p>
+  <p class="muted">Ücret kalemlerini ayrı ayrı açıp kapatabilirsin.</p>
   <div class="row"><b>Saatlik ücret</b><input type="checkbox" class="switch" id="hourOn" checked onchange="saveRates()"></div>
-  <input id="hourRate" class="field" type="number" value="100" placeholder="Saatlik TL" oninput="saveRates()">
+  <input id="hourRate" class="field" type="number" value="100" oninput="saveRates()">
   <div class="row"><b>Kilometre başı ücret</b><input type="checkbox" class="switch" id="kmOn" checked onchange="saveRates()"></div>
-  <input id="kmRate" class="field" type="number" step="0.01" value="3.50" placeholder="KM başı TL" oninput="saveRates()">
+  <input id="kmRate" class="field" type="number" step="0.01" value="3.50" oninput="saveRates()">
   <div class="row"><b>Paket başı ücret</b><input type="checkbox" class="switch" id="packageOn" checked onchange="saveRates()"></div>
-  <input id="packageRate" class="field" type="number" step="0.01" value="15" placeholder="Paket başı TL" oninput="saveRates()">
-  <p class="muted">Tarife değişiklikleri bir sonraki çalışma oturumunda kullanılacak.</p>
-  <button class="primary" onclick="saveRates();alert('Kazanç ayarların kaydedildi.')">Ayarları Kaydet</button>
+  <input id="packageRate" class="field" type="number" step="0.01" value="15" oninput="saveRates()">
+  <button class="primary" onclick="saveRates();alert('Ayarlar kaydedildi.')">Ayarları Kaydet</button>
  </div>
  <div class="card">
   <h3>📊 Kilometre Geçmişim</h3>
-  <div id="historyList" class="muted">Henüz tamamlanmış çalışma kaydı yok.</div>
+  <div id="historyList" class="muted">Henüz kayıt yok.</div>
  </div>
 </section>
 </main>
@@ -206,18 +189,19 @@ body.night .result{border-color:#414b5d}
 
 <script>
 const $=id=>document.getElementById(id);
+const DEMO_KEY="AIzaSyB_6i2NZlIdU_-AyAbp9FRQ1DMiIMSXecU";
+let map=null,currentMarker=null,selectedMarker=null,selectedLocation=null;
+let markers=[];
 let points=JSON.parse(localStorage.getItem("nbPoints")||"null")||[
- {name:"Akasya Sitesi",category:"Ev",address:"Çankaya, Ankara",note:"Arka kapı kullanılabilir.",createdAt:Date.now()-4000},
- {name:"Ankara Fabrikası",category:"Fabrika",address:"Ankara",note:"Güvenlikten giriş yapılır.",createdAt:Date.now()-3000},
- {name:"Merkez İş Yeri",category:"İş yeri",address:"Kızılay, Ankara",note:"Yükleme kapısını kullan.",createdAt:Date.now()-2000},
- {name:"Yeni İnşaat",category:"İnşaat",address:"Çankaya, Ankara",note:"Şantiye girişine dikkat.",createdAt:Date.now()-1000}
+ {name:"Akasya Sitesi",category:"Ev",address:"Çankaya, Ankara",note:"Arka kapı kullanılabilir.",lat:39.8955,lng:32.8621,createdAt:Date.now()-3000},
+ {name:"Ankara Fabrikası",category:"Fabrika",address:"Ankara",note:"Güvenlikten giriş yapılır.",lat:39.9100,lng:32.8500,createdAt:Date.now()-2000},
+ {name:"Merkez İş Yeri",category:"İş yeri",address:"Kızılay, Ankara",note:"Yükleme kapısını kullan.",lat:39.9208,lng:32.8541,createdAt:Date.now()-1000}
 ];
-let selectedCategory="Tümü",selectedPoint=null,chosenLocation=null;
-let km=0,packages=0,watchId=null,lastPosition=null,startedAt=null,elapsed=0,tick=null,working=false,paused=false;
+let selectedCategory="Tümü",km=0,packages=0,watchId=null,lastPosition=null;
+let elapsed=0,tick=null,working=false,paused=false;
 let rates={hourOn:true,kmOn:true,packageOn:true,hourRate:100,kmRate:3.5,packageRate:15};
 let history=JSON.parse(localStorage.getItem("nbHistory")||"[]");
 
-function persistPoints(){localStorage.setItem("nbPoints",JSON.stringify(points))}
 function showPage(id,btn){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  $(id).classList.add("active");
@@ -226,13 +210,78 @@ function showPage(id,btn){
  if(id==="recentPage")renderRecent();
  if(id==="profilePage")renderHistory();
  if(id==="workPage")updateEarnings();
+ if(id==="mapPage"&&map)google.maps.event.trigger(map,"resize");
 }
 function setTheme(v){
  document.body.classList.toggle("night",v==="night");
- localStorage.setItem("nbTheme",v);$("themeChoice").value=v;
+ localStorage.setItem("nbTheme",v);
+ $("themeChoice").value=v;
+ if(map)map.setOptions({styles:v==="night"?darkStyles:[]});
 }
-setTheme(localStorage.getItem("nbTheme")||"day");
-
+const darkStyles=[
+ {elementType:"geometry",stylers:[{color:"#242f3e"}]},
+ {elementType:"labels.text.stroke",stylers:[{color:"#242f3e"}]},
+ {elementType:"labels.text.fill",stylers:[{color:"#aeb9c8"}]},
+ {featureType:"road",elementType:"geometry",stylers:[{color:"#38475a"}]},
+ {featureType:"water",elementType:"geometry",stylers:[{color:"#17263a"}]},
+ {featureType:"poi",elementType:"geometry",stylers:[{color:"#263747"}]}
+];
+function initMap(){
+ map=new google.maps.Map($("map"),{
+  center:{lat:39.9208,lng:32.8541},zoom:14,
+  mapTypeControl:false,streetViewControl:false,fullscreenControl:true,
+  styles:localStorage.getItem("nbTheme")==="night"?darkStyles:[]
+ });
+ $("mapStatus").textContent="Konumun alınıyor...";
+ map.addListener("click",e=>{
+  selectedLocation={lat:e.latLng.lat(),lng:e.latLng.lng()};
+  if(selectedMarker)selectedMarker.setMap(null);
+  selectedMarker=new google.maps.Marker({position:e.latLng,map,title:"Seçilen adres",draggable:true});
+  selectedMarker.addListener("dragend",e=>{
+   selectedLocation={lat:e.latLng.lat(),lng:e.latLng.lng()};
+   showSelectedCoords();
+  });
+  showSelectedCoords();
+ });
+ drawSavedMarkers();
+ locateUser(true);
+}
+function locateUser(centerMap){
+ if(!navigator.geolocation){$("mapStatus").textContent="Konum desteği bulunamadı";return}
+ navigator.geolocation.getCurrentPosition(pos=>{
+  let loc={lat:pos.coords.latitude,lng:pos.coords.longitude};
+  if(currentMarker)currentMarker.setMap(null);
+  currentMarker=new google.maps.Marker({
+   position:loc,map,title:"Mevcut konumum",
+   icon:{path:google.maps.SymbolPath.CIRCLE,scale:9,fillColor:"#0876e8",fillOpacity:1,strokeColor:"#fff",strokeWeight:3}
+  });
+  if(centerMap)map.setCenter(loc);
+  map.setZoom(16);
+  $("mapStatus").textContent="Mevcut konumun gösteriliyor";
+ },()=>{$("mapStatus").textContent="Konum izni yok · Haritayı elle kullanabilirsin"},{enableHighAccuracy:true,timeout:15000});
+}
+function drawSavedMarkers(){
+ markers.forEach(m=>m.setMap(null));markers=[];
+ points.forEach((p,i)=>{
+  if(typeof p.lat!=="number"||typeof p.lng!=="number")return;
+  let color={Ev:"#16a34a",Fabrika:"#9333ea","İş yeri":"#f28b18",İnşaat:"#0876e8"}[p.category]||"#0876e8";
+  let m=new google.maps.Marker({
+   position:{lat:p.lat,lng:p.lng},map,title:p.name,
+   icon:{path:google.maps.SymbolPath.BACKWARD_CLOSED_ARROW,scale:6,fillColor:color,fillOpacity:1,strokeColor:"#fff",strokeWeight:1}
+  });
+  m.addListener("click",()=>showPoint(i));
+  markers.push(m);
+ });
+}
+function showSelectedCoords(){
+ $("selectedCoords").textContent=selectedLocation.lat.toFixed(5)+", "+selectedLocation.lng.toFixed(5);
+ $("addButton").classList.remove("hidden");
+}
+function clearSelection(){
+ if(selectedMarker)selectedMarker.setMap(null);
+ selectedMarker=null;selectedLocation=null;
+ $("addButton").classList.add("hidden");
+}
 function filter(cat,btn){
  selectedCategory=cat;
  document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
@@ -240,18 +289,18 @@ function filter(cat,btn){
 }
 function renderPoints(){
  const q=$("search").value.toLocaleLowerCase("tr");
- let found=points.filter(p=>(selectedCategory==="Tümü"||p.category===selectedCategory)&&
+ let found=points.map((p,i)=>({...p,index:i})).filter(p=>
+ (selectedCategory==="Tümü"||p.category===selectedCategory)&&
  (p.name.toLocaleLowerCase("tr").includes(q)||p.address.toLocaleLowerCase("tr").includes(q)));
- $("points").innerHTML=found.map(p=>`<div class="result" onclick="showPoint(${points.indexOf(p)})"><b>${p.name}</b><br><small>${p.category} · ${p.address}</small></div>`).join("")||"Adres bulunamadı.";
- $("pins").innerHTML=found.slice(0,12).map((p,i)=>{
- let cls={Ev:"green",Fabrika:"purple","İş yeri":"orange",İnşaat:"blue"}[p.category]||"blue";
- let x=18+(i*23)%70,y=25+(i*31)%60;
- return `<button class="pin ${cls}" style="left:${x}%;top:${y}%" onclick="showPoint(${points.indexOf(p)})"><span>●</span></button>`;
- }).join("");
+ $("points").innerHTML=found.map(p=>
+ `<div class="result" onclick="showPoint(${p.index})"><b>${p.name}</b><br><small>${p.category} · ${p.address}</small></div>`
+ ).join("")||"Adres bulunamadı.";
 }
 function renderRecent(){
  let list=[...points].sort((a,b)=>b.createdAt-a.createdAt).slice(0,10);
- $("recentList").innerHTML=list.map(p=>`<div class="result"><b>${p.name}</b><br><small>${p.category} · ${p.address}</small></div>`).join("")||"Henüz adres eklenmedi.";
+ $("recentList").innerHTML=list.map(p=>
+ `<div class="result"><b>${p.name}</b><br><small>${p.category} · ${p.address}</small></div>`
+ ).join("")||"Henüz adres eklenmedi.";
 }
 function showPoint(i){
  let p=points[i];if(!p)return;
@@ -259,15 +308,23 @@ function showPoint(i){
  $("detailAddress").textContent=p.category+" · "+p.address;
  $("detailNote").textContent="Kurye notu: "+p.note;
  showPage("detailPage");
+ if(map&&typeof p.lat==="number"){map.setCenter({lat:p.lat,lng:p.lng});map.setZoom(17)}
+}
+function navigateToPoint(){
+ let p=points.find(x=>x.name===$("detailName").textContent);
+ if(p&&typeof p.lat==="number")window.open("https://www.google.com/maps/dir/?api=1&destination="+p.lat+","+p.lng,"_blank");
 }
 function savePoint(){
  let name=$("newName").value.trim();
  if(!name){alert("Adres / yer adı girin.");return}
- points.push({name,category:$("newCategory").value,address:$("newAddress").value,note:$("newNote").value,createdAt:Date.now()});
- persistPoints();
- $("newName").value=$("newAddress").value=$("newNote").value="";
- renderPoints();showPage("mapPage");
- alert("Adres bu cihazdaki prototipe eklendi.");
+ if(!selectedLocation){alert("Önce haritada bir konum seçmelisin.");return}
+ points.push({
+  name,category:$("newCategory").value,address:$("newAddress").value,
+  note:$("newNote").value,lat:selectedLocation.lat,lng:selectedLocation.lng,createdAt:Date.now()
+ });
+ localStorage.setItem("nbPoints",JSON.stringify(points));
+ $("newName").value="";$("newAddress").value="";$("newNote").value="";
+ clearSelection();drawSavedMarkers();renderPoints();showPage("mapPage");
 }
 function loadRates(){
  let saved=JSON.parse(localStorage.getItem("nbRates")||"null");
@@ -280,10 +337,9 @@ function saveRates(){
  hourRate:Number($("hourRate").value)||0,kmRate:Number($("kmRate").value)||0,packageRate:Number($("packageRate").value)||0};
  localStorage.setItem("nbRates",JSON.stringify(rates));updateEarnings();
 }
-function changePackages(n){packages=Math.max(0,packages+n);$("packageCount").textContent=packages;updateEarnings()}
+function changePackages(n){packages=Math.max(0,packages+n);updateEarnings()}
 function updateEarnings(){
- let hours=elapsed/3600000;
- let h=rates.hourOn?hours*rates.hourRate:0;
+ let h=rates.hourOn?elapsed/3600000*rates.hourRate:0;
  let k=rates.kmOn?km*rates.kmRate:0;
  let p=rates.packageOn?packages*rates.packageRate:0;
  $("hourTotal").textContent=h.toFixed(2)+" TL";
@@ -300,12 +356,12 @@ function distance(a,b){
  return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
 }
 function startWork(){
- if(!navigator.geolocation){alert("Bu tarayıcı GPS konumunu desteklemiyor.");return}
- if(!navigator.geolocation.getCurrentPosition){alert("Konum alınamıyor.");return}
+ if(!navigator.geolocation){alert("GPS desteklenmiyor.");return}
  navigator.geolocation.getCurrentPosition(pos=>{
-  km=0;packages=0;elapsed=0;lastPosition=pos.coords;startedAt=Date.now();working=true;paused=false;
-  beginGPS();beginClock();refreshWorkButtons();updateEarnings();
- },err=>alert("GPS izni alınamadı. Telefon ayarlarından konum izni verin."),{enableHighAccuracy:true,timeout:15000});
+  km=0;packages=0;elapsed=0;lastPosition=pos.coords;working=true;paused=false;
+  $("startTime").textContent=new Date().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"});
+  beginGPS();beginClock();refreshButtons();updateEarnings();
+ },()=>alert("Konum izni vermelisin."),{enableHighAccuracy:true,timeout:15000});
 }
 function beginGPS(){
  if(watchId!==null)navigator.geolocation.clearWatch(watchId);
@@ -318,12 +374,13 @@ function beginGPS(){
   }
   lastPosition=now;updateEarnings();
   $("gpsStatus").textContent="GPS aktif";
- },err=>{$("gpsStatus").textContent="GPS sinyali bekleniyor";},{enableHighAccuracy:true,maximumAge:3000,timeout:15000});
+ },()=>$("gpsStatus").textContent="GPS sinyali bekleniyor",{enableHighAccuracy:true,maximumAge:3000,timeout:15000});
 }
 function beginClock(){
  clearInterval(tick);
  tick=setInterval(()=>{
-  if(working&&!paused){elapsed+=1000;
+  if(working&&!paused){
+   elapsed+=1000;
    let sec=Math.floor(elapsed/1000),hh=Math.floor(sec/3600),mm=Math.floor(sec%3600/60);
    $("duration").textContent=String(hh).padStart(2,"0")+":"+String(mm).padStart(2,"0");
    updateEarnings();
@@ -332,12 +389,10 @@ function beginClock(){
 }
 function pauseWork(){
  paused=true;
- if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null}
- refreshWorkButtons();$("gpsStatus").textContent="Molada";
+ if(watchId!==null)navigator.geolocation.clearWatch(watchId);
+ watchId=null;refreshButtons();$("gpsStatus").textContent="Molada";
 }
-function resumeWork(){
- paused=false;lastPosition=null;beginGPS();refreshWorkButtons();$("gpsStatus").textContent="GPS aktif";
-}
+function resumeWork(){paused=false;lastPosition=null;beginGPS();refreshButtons();$("gpsStatus").textContent="GPS aktif"}
 function stopWork(){
  if(!confirm("Çalışmayı bitirmek istiyor musun?"))return;
  working=false;paused=false;
@@ -346,29 +401,24 @@ function stopWork(){
  let total=(rates.hourOn?elapsed/3600000*rates.hourRate:0)+(rates.kmOn?km*rates.kmRate:0)+(rates.packageOn?packages*rates.packageRate:0);
  history.unshift({date:new Date().toLocaleDateString("tr-TR"),km:km.toFixed(2),hours:(elapsed/3600000).toFixed(2),packages,total:total.toFixed(2)});
  localStorage.setItem("nbHistory",JSON.stringify(history));
- $("gpsStatus").textContent="Tamamlandı";
- refreshWorkButtons();renderHistory();
+ $("gpsStatus").textContent="Tamamlandı";refreshButtons();renderHistory();
 }
-function refreshWorkButtons(){
+function refreshButtons(){
  $("startBtn").classList.toggle("hidden",working);
  $("pauseBtn").classList.toggle("hidden",!working||paused);
  $("resumeBtn").classList.toggle("hidden",!working||!paused);
  $("stopBtn").classList.toggle("hidden",!working);
 }
 function renderHistory(){
- $("historyList").innerHTML=history.slice(0,30).map(x=>`<div class="result"><b>${x.date}</b><br><small>${x.km} km · ${x.hours} saat · ${x.packages} paket · ${x.total} TL</small></div>`).join("")||"Henüz tamamlanmış çalışma kaydı yok.";
+ $("historyList").innerHTML=history.slice(0,30).map(x=>
+ `<div class="result"><b>${x.date}</b><br><small>${x.km} km · ${x.hours} saat · ${x.packages} paket · ${x.total} TL</small></div>`
+ ).join("")||"Henüz kayıt yok.";
 }
-$("map").addEventListener("pointerdown",e=>{
- if(e.target.closest(".pin"))return;
- clearTimeout(window.longPress);
- longPress=setTimeout(()=>{
-  chosenLocation=null;
-  $("addButton").classList.remove("hidden");
- },700);
-});
-["pointerup","pointerleave","pointercancel"].forEach(ev=>$("map").addEventListener(ev,()=>clearTimeout(window.longPress)));
-$("addButton").addEventListener("click",()=>showPage("addPage"));
-loadRates();renderPoints();renderRecent();renderHistory();updateEarnings();
+setTheme(localStorage.getItem("nbTheme")||"day");
+loadRates();renderPoints();renderHistory();updateEarnings();
+
+window.initMap=initMap;
 </script>
+<script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_DEMO_KEY&callback=initMap&loading=async"></script>
 </body>
 </html>
