@@ -3,44 +3,63 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NoktaBul</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#172033}
-header{padding:17px 16px 10px;display:flex;align-items:center;justify-content:space-between}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f9fc;color:#172033;padding-bottom:78px;transition:.2s}
+header{padding:17px;display:flex;justify-content:space-between;align-items:center;background:inherit}
 .logo{font-size:27px;font-weight:800;color:#0866dc}
-.logo span{color:#f04444}
-.sub{font-size:11px;color:#687386;margin-top:3px}
-.search{margin:12px 14px;padding:14px;border:1px solid #ddd;border-radius:30px;display:flex;gap:10px;box-shadow:0 2px 8px #ddd}
-.search input{border:0;outline:0;font-size:15px;width:100%}
-.categories{display:flex;gap:8px;overflow-x:auto;padding:5px 14px 13px}
-.cat{border:1px solid #ddd;background:white;border-radius:22px;padding:10px 15px;white-space:nowrap;font-size:13px}
-.cat.active{background:#0866dc;color:white}
-.map{height:48vh;min-height:310px;position:relative;overflow:hidden;background:#e9eee9;touch-action:pan-y}
-.map svg{width:100%;height:100%;position:absolute}
-.road{fill:none;stroke:white;stroke-width:9}
-.road2{fill:none;stroke:#f8d96b;stroke-width:4}
-.area{fill:#d4edcf}
-.pin{position:absolute;border:0;border-radius:50% 50% 50% 0;transform:translate(-50%,-50%) rotate(-45deg);width:39px;height:39px;color:white;font-size:17px;box-shadow:0 2px 5px #777}
+.logo span{color:#ef4444}
+.sub{font-size:11px;color:#788397;margin-top:4px}
+.page{display:none;padding:12px 15px}
+.page.active{display:block}
+.search{display:flex;gap:9px;padding:13px;background:white;border:1px solid #ddd;border-radius:15px;margin-bottom:12px}
+.search input{border:0;outline:0;width:100%;font-size:15px;background:transparent;color:inherit}
+.categories{display:flex;gap:7px;overflow:auto;padding:5px 0 13px}
+.chip{border:1px solid #ddd;background:white;color:#333;border-radius:22px;padding:9px 13px;white-space:nowrap}
+.chip.active{background:#0866dc;color:white}
+.map{height:330px;position:relative;overflow:hidden;border-radius:17px;background:#e8eee8}
+.map svg{width:100%;height:100%}
+.pin{position:absolute;border:0;border-radius:50% 50% 50% 0;transform:translate(-50%,-50%) rotate(-45deg);width:37px;height:37px;color:white;font-size:17px}
 .pin span{display:block;transform:rotate(45deg)}
-.green{background:#16a34a}.purple{background:#9333ea}.orange{background:#f28b18}.blue{background:#0876e8}.red{background:#e53945}
-.my-location{position:absolute;left:51%;top:55%;width:20px;height:20px;background:#0876e8;border:4px solid white;border-radius:50%;box-shadow:0 0 0 12px #1683e533}
-.map-help{position:absolute;top:12px;left:12px;background:white;padding:8px 12px;border-radius:20px;font-size:11px;color:#555}
-.map-control{position:absolute;right:12px;bottom:15px;background:white;border-radius:30px;padding:12px;box-shadow:0 2px 6px #aaa}
-#detail{padding:16px;display:none;border-radius:20px 20px 0 0;box-shadow:0 -2px 10px #ddd}
-.note{background:#f4f6fa;padding:12px;border-radius:12px;margin:12px 0;font-size:14px}
+.green{background:#16a34a}.purple{background:#9333ea}.orange{background:#f28b18}.blue{background:#0876e8}
+.maphelp{position:absolute;top:10px;left:10px;background:white;padding:8px 11px;border-radius:20px;font-size:11px}
+.card{background:white;border:1px solid #e5e9f0;border-radius:17px;padding:15px;margin:12px 0}
+.card h3{margin:0 0 12px}
+.big{font-size:30px;font-weight:800;color:#07864b;margin:8px 0}
+.muted{font-size:12px;color:#7b8798}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 button{cursor:pointer}
-.primary{background:#0866dc;color:white;border:0;border-radius:12px;padding:13px;font-weight:bold}
-.secondary{background:white;border:1px solid #ddd;border-radius:12px;padding:12px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:10px 3px 17px}
-.bottom button{border:0;background:none;font-size:11px;color:#596273}
-.bottom b{display:block;font-size:21px;margin-bottom:4px}
-#addPanel{display:none;padding:16px;background:#fff}
-#addPanel input,#addPanel select,#addPanel textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:6px 0 12px;font-size:15px}
+.primary{background:#0866dc;color:white;border:0;border-radius:11px;padding:13px 15px;font-weight:bold}
+.secondary{background:white;color:#172033;border:1px solid #ccd3de;border-radius:11px;padding:11px 13px}
+.danger{background:#dc3636;color:white;border:0;border-radius:11px;padding:12px}
+input,select,textarea{font:inherit}
+.field{width:100%;padding:12px;border:1px solid #d6dce5;border-radius:10px;margin:7px 0 13px;background:white;color:#172033}
 label{font-size:13px;font-weight:bold}
-#results{padding:0 15px}
-.result{padding:12px;border-bottom:1px solid #eee}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:space-around;background:white;border-top:1px solid #ddd;padding:9px 0 15px}
+.bottom button{border:0;background:none;color:#687386;font-size:11px}
+.bottom b{display:block;font-size:21px;margin-bottom:4px}
+.bottom button.active{color:#0866dc;font-weight:bold}
+.result{padding:12px 3px;border-bottom:1px solid #e7eaf0}
+.result:last-child{border:0}
+.switch{width:45px;height:25px;accent-color:#0866dc}
+.note{background:#f0f4f9;border-radius:11px;padding:12px;font-size:13px;margin:10px 0}
+.hidden{display:none!important}
+body.night{background:#171c26;color:#edf2f7}
+body.night header,body.night .bottom{background:#171c26}
+body.night .card,body.night .search,body.night .chip,body.night .secondary,body.night .maphelp{background:#252e3d;color:#edf2f7;border-color:#414b5d}
+body.night .field{background:#252e3d;color:#edf2f7;border-color:#414b5d}
+body.night .map{background:#252e3d}
+body.night .map svg rect{fill:#252e3d}
+body.night .map svg .area{fill:#344b43}
+body.night .map svg .road{stroke:#465264}
+body.night .map svg text{fill:#edf2f7}
+body.night .bottom{border-color:#414b5d}
+body.night .bottom button{color:#cbd5e1}
+body.night .note{background:#354154}
+body.night .result{border-color:#414b5d}
 </style>
 </head>
 <body>
@@ -48,148 +67,308 @@ label{font-size:13px;font-weight:bold}
 <header>
  <div>
   <div class="logo"><span>●</span> NoktaBul</div>
-  <div class="sub">Kurye Nokta ve Harita Rehberi</div>
+  <div class="sub">Kurye çalışma ve adres rehberi</div>
  </div>
- <select id="role" onchange="changeRole()" style="padding:8px;border:1px solid #ddd;border-radius:10px">
-  <option value="kurye">Kurye</option>
-  <option value="editor">Editör</option>
-  <option value="admin">Yönetici</option>
- </select>
+ <span>📍</span>
 </header>
 
-<div class="search">
- <span>🔍</span>
- <input id="search" placeholder="Konum, site veya nokta kodu ara..." oninput="searchPoints()">
-</div>
+<main>
+<section id="mapPage" class="page active">
+ <div class="search">🔍 <input id="search" placeholder="Adres veya işletme ara..." oninput="renderPoints()"></div>
+ <div class="categories">
+  <button class="chip active" onclick="filter('Tümü',this)">Tümü</button>
+  <button class="chip" onclick="filter('Ev',this)">🏠 Ev</button>
+  <button class="chip" onclick="filter('Fabrika',this)">🏭 Fabrika</button>
+  <button class="chip" onclick="filter('İş yeri',this)">🏢 İş yeri</button>
+  <button class="chip" onclick="filter('İnşaat',this)">🏗 İnşaat</button>
+ </div>
+ <div class="map" id="map">
+  <svg viewBox="0 0 400 400" preserveAspectRatio="none">
+   <rect width="400" height="400" fill="#e8eee8"/>
+   <path class="area" fill="#d4edcf" d="M0 0H90L120 100 40 170 0 120Z M280 0H400V150L340 190Z M0 300L90 280 140 400H0Z"/>
+   <path class="road" fill="none" stroke="white" stroke-width="12" d="M-20 100L420 340 M-20 250L420 60 M80 -20L210 420 M330 -20L180 420 M-20 370L420 200"/>
+   <text x="145" y="195" font-size="22" font-weight="bold" fill="#65736a">NOKTABUL</text>
+   <text x="170" y="220" font-size="12" fill="#65736a">Harita</text>
+  </svg>
+  <div class="maphelp">Haritaya uzun basarak konum seç</div>
+  <div id="pins"></div>
+ </div>
+ <div id="pointList" class="card">
+  <h3>Adresler</h3>
+  <div id="points"></div>
+ </div>
+ <div id="addButton" class="hidden card">
+  <button class="primary" onclick="showPage('addPage')">＋ Bu Noktayı Ekle</button>
+ </div>
+</section>
 
-<div class="categories">
- <button class="cat active" onclick="filter('Tümü',this)">Tümü</button>
- <button class="cat" onclick="filter('Site',this)">🏢 Site</button>
- <button class="cat" onclick="filter('Plaza',this)">🏙 Plaza</button>
- <button class="cat" onclick="filter('AVM',this)">🛍 AVM</button>
- <button class="cat" onclick="filter('Depo',this)">📦 Depo</button>
-</div>
+<section id="recentPage" class="page">
+ <div class="card">
+  <h3>🕘 Son Eklenen 10 Adres</h3>
+  <div id="recentList"></div>
+ </div>
+</section>
 
-<div id="results"></div>
+<section id="workPage" class="page">
+ <div class="card">
+  <div class="row"><h3>📍 Günlük Kilometre</h3><span id="gpsStatus" class="muted">Beklemede</span></div>
+  <div class="big" id="kmValue">0,00 km</div>
+  <div class="muted">Bugünkü toplam mesafe</div>
+  <div class="grid" style="margin-top:15px">
+   <div class="note"><div class="muted">Başlangıç</div><b id="startTime">--:--</b></div>
+   <div class="note"><div class="muted">Çalışma süresi</div><b id="duration">00:00</b></div>
+  </div>
+  <button id="startBtn" class="primary" style="width:100%" onclick="startWork()">▶ Çalışmayı Başlat</button>
+  <button id="pauseBtn" class="secondary hidden" style="width:100%;margin-top:8px" onclick="pauseWork()">Ⅱ Molaya Çık</button>
+  <button id="resumeBtn" class="primary hidden" style="width:100%;margin-top:8px" onclick="resumeWork()">▶ Çalışmaya Devam Et</button>
+  <button id="stopBtn" class="danger hidden" style="width:100%;margin-top:8px" onclick="stopWork()">■ Çalışmayı Bitir</button>
+  <p class="muted">GPS için konum izni gerekir. Bu prototipte takip, tarayıcı açıkken çalışır.</p>
+ </div>
+ <div class="card">
+  <h3>💰 Bugünkü Kazancım</h3>
+  <div class="big" id="earnTotal">0,00 TL</div>
+  <div class="row"><span class="muted">Saatlik kazanç</span><b id="hourTotal">0 TL</b></div>
+  <div class="row"><span class="muted">Kilometre kazancı</span><b id="kmTotal">0 TL</b></div>
+  <div class="row"><span class="muted">Paket kazancı</span><b id="packageTotal">0 TL</b></div>
+ </div>
+ <div class="card">
+  <h3>📦 Teslim Edilen Paket</h3>
+  <div class="row">
+   <button class="secondary" onclick="changePackages(-1)">−</button>
+   <strong id="packageCount" style="font-size:25px">0</strong>
+   <button class="primary" onclick="changePackages(1)">＋ Paket Ekle</button>
+  </div>
+ </div>
+</section>
 
-<div class="map" id="map">
- <svg viewBox="0 0 400 500" preserveAspectRatio="none">
-  <rect width="400" height="500" fill="#e9eee9"/>
-  <path class="area" d="M0 0H90L120 100 40 170 0 120Z M280 0H400V150L340 190Z M0 350L90 310 140 500H0Z M300 340L400 300V500H320Z"/>
-  <path class="road" d="M-20 100L420 380 M-20 260L420 70 M70 -20L200 520 M330 -20L180 520 M-20 420L420 210"/>
-  <path class="road2" d="M-20 100L420 380 M-20 260L420 70"/>
-  <path class="road" d="M0 190L400 190 M0 310L400 310 M100 0L100 500 M260 0L260 500"/>
-  <text x="160" y="245" font-size="22" fill="#475569" font-weight="bold">ANKARA</text>
-  <text x="175" y="270" font-size="13" fill="#64748b">Çankaya</text>
- </svg>
- <div class="map-help">Haritada uzun basarak konum seç</div>
- <button class="pin green" style="left:25%;top:30%" onclick="showPoint(0)"><span>▦</span></button>
- <button class="pin purple" style="left:68%;top:22%" onclick="showPoint(1)"><span>▦</span></button>
- <button class="pin orange" style="left:79%;top:58%" onclick="showPoint(2)"><span>▣</span></button>
- <button class="pin blue" style="left:28%;top:68%" onclick="showPoint(3)"><span>⌂</span></button>
- <button class="pin red" style="left:55%;top:76%" onclick="showPoint(0)"><span>▦</span></button>
- <div class="my-location"></div>
- <div class="map-control">◎</div>
-</div>
+<section id="addPage" class="page">
+ <div class="card">
+  <h3>📍 Yeni Adres Ekle</h3>
+  <label>Adres / Yer adı</label>
+  <input id="newName" class="field" placeholder="Örn. Akasya Sitesi">
+  <label>Adresin türü</label>
+  <select id="newCategory" class="field">
+   <option>Ev</option><option>Fabrika</option><option>İş yeri</option><option>İnşaat</option>
+  </select>
+  <label>Açık adres</label>
+  <input id="newAddress" class="field" placeholder="Adres bilgisi">
+  <label>Kurye notu</label>
+  <textarea id="newNote" class="field" placeholder="Giriş, güvenlik, park yeri..."></textarea>
+  <button class="primary" onclick="savePoint()">Adresi Kaydet</button>
+  <button class="secondary" onclick="showPage('mapPage')">İptal</button>
+ </div>
+</section>
 
-<div id="detail">
- <h3 id="detailName">Akasya Sitesi</h3>
- <div id="detailAddress">Çankaya / Ankara</div>
- <div class="note" id="detailNote">Kurye notu: Arka kapı kullanılabilir.</div>
- <button class="primary" onclick="alert('Gerçek navigasyon sonraki aşamada bağlanacak.')">➤ Yol Tarifi Başlat</button>
- <button class="secondary" onclick="document.getElementById('detail').style.display='none'">Kapat</button>
-</div>
+<section id="detailPage" class="page">
+ <div class="card">
+  <h3 id="detailName"></h3>
+  <p id="detailAddress"></p>
+  <div class="note" id="detailNote"></div>
+  <button class="primary" onclick="alert('Gerçek navigasyon sonraki aşamada bağlanacak.')">➤ Yol Tarifi</button>
+  <button class="secondary" onclick="showPage('mapPage')">Kapat</button>
+ </div>
+</section>
 
-<div id="addPanel">
- <h3>📍 Yeni Nokta Ekle</h3>
- <label>Nokta adı / kodu</label>
- <input id="newName" placeholder="Örn. A-125">
- <label>Kategori</label>
- <select id="newCategory">
-  <option>Site</option><option>Plaza</option><option>AVM</option><option>Depo</option><option>Diğer</option>
- </select>
- <label>Adres / işletme adı</label>
- <input id="newAddress" placeholder="Adres bilgisi">
- <label>Kurye notu</label>
- <textarea id="newNote" placeholder="Giriş, güvenlik, park yeri..."></textarea>
- <button class="primary" onclick="savePoint()">Noktayı Kaydet</button>
- <button class="secondary" onclick="closeAdd()">İptal</button>
-</div>
+<section id="profilePage" class="page">
+ <div class="card">
+  <h3>👤 Profil</h3>
+  <label>Görünüm</label>
+  <select id="themeChoice" class="field" onchange="setTheme(this.value)">
+   <option value="day">☀️ Gündüz Modu</option>
+   <option value="night">🌙 Gece Modu</option>
+  </select>
+ </div>
+ <div class="card">
+  <h3>💰 Kazanç Ayarları</h3>
+  <p class="muted">Kendi ücret tarifeni belirle. İstediğin kalemleri açıp kapatabilirsin.</p>
+  <div class="row"><b>Saatlik ücret</b><input type="checkbox" class="switch" id="hourOn" checked onchange="saveRates()"></div>
+  <input id="hourRate" class="field" type="number" value="100" placeholder="Saatlik TL" oninput="saveRates()">
+  <div class="row"><b>Kilometre başı ücret</b><input type="checkbox" class="switch" id="kmOn" checked onchange="saveRates()"></div>
+  <input id="kmRate" class="field" type="number" step="0.01" value="3.50" placeholder="KM başı TL" oninput="saveRates()">
+  <div class="row"><b>Paket başı ücret</b><input type="checkbox" class="switch" id="packageOn" checked onchange="saveRates()"></div>
+  <input id="packageRate" class="field" type="number" step="0.01" value="15" placeholder="Paket başı TL" oninput="saveRates()">
+  <p class="muted">Tarife değişiklikleri bir sonraki çalışma oturumunda kullanılacak.</p>
+  <button class="primary" onclick="saveRates();alert('Kazanç ayarların kaydedildi.')">Ayarları Kaydet</button>
+ </div>
+ <div class="card">
+  <h3>📊 Kilometre Geçmişim</h3>
+  <div id="historyList" class="muted">Henüz tamamlanmış çalışma kaydı yok.</div>
+ </div>
+</section>
+</main>
 
 <nav class="bottom">
- <button><b>🗺</b>Harita</button>
- <button onclick="alert('Yakındaki noktalar sonraki aşamada')"><b>📍</b>Yakınımda</button>
- <button onclick="alert('Favoriler sonraki aşamada')"><b>☆</b>Favoriler</button>
- <button onclick="alert('Profil sonraki aşamada')"><b>♙</b>Profil</button>
+ <button class="active" onclick="showPage('mapPage',this)"><b>🗺</b>Harita</button>
+ <button onclick="showPage('recentPage',this)"><b>🕘</b>Son Eklenenler</button>
+ <button onclick="showPage('workPage',this)"><b>🚴</b>Çalışmam</button>
+ <button onclick="showPage('profilePage',this)"><b>♙</b>Profil</button>
 </nav>
 
 <script>
-let points=[
- {name:"A-125",category:"Site",address:"Akasya Sitesi, Çankaya",note:"Arka kapı kullanılabilir."},
- {name:"P-210",category:"Plaza",address:"Kızılay, Ankara",note:"Güvenlikten giriş yapılır."},
- {name:"AVM-01",category:"AVM",address:"Ankara",note:"Yükleme kapısını kullan."},
- {name:"S-100",category:"Site",address:"Çankaya, Ankara",note:"Otopark girişi mevcut."}
+const $=id=>document.getElementById(id);
+let points=JSON.parse(localStorage.getItem("nbPoints")||"null")||[
+ {name:"Akasya Sitesi",category:"Ev",address:"Çankaya, Ankara",note:"Arka kapı kullanılabilir.",createdAt:Date.now()-4000},
+ {name:"Ankara Fabrikası",category:"Fabrika",address:"Ankara",note:"Güvenlikten giriş yapılır.",createdAt:Date.now()-3000},
+ {name:"Merkez İş Yeri",category:"İş yeri",address:"Kızılay, Ankara",note:"Yükleme kapısını kullan.",createdAt:Date.now()-2000},
+ {name:"Yeni İnşaat",category:"İnşaat",address:"Çankaya, Ankara",note:"Şantiye girişine dikkat.",createdAt:Date.now()-1000}
 ];
-let selectedCategory="Tümü",selectedPoint=null,pressTimer=null,longPressed=false;
+let selectedCategory="Tümü",selectedPoint=null,chosenLocation=null;
+let km=0,packages=0,watchId=null,lastPosition=null,startedAt=null,elapsed=0,tick=null,working=false,paused=false;
+let rates={hourOn:true,kmOn:true,packageOn:true,hourRate:100,kmRate:3.5,packageRate:15};
+let history=JSON.parse(localStorage.getItem("nbHistory")||"[]");
 
-function changeRole(){
- document.getElementById("map").style.touchAction="none";
+function persistPoints(){localStorage.setItem("nbPoints",JSON.stringify(points))}
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ if(id==="recentPage")renderRecent();
+ if(id==="profilePage")renderHistory();
+ if(id==="workPage")updateEarnings();
 }
-const map=document.getElementById("map");
-map.addEventListener("pointerdown",e=>{
- longPressed=false;
- pressTimer=setTimeout(()=>{
-  longPressed=true;
-  if(document.getElementById("role").value==="kurye"){
-   alert("Nokta ekleme yetkiniz bulunmuyor.");
-  }else{
-   document.getElementById("addPanel").style.display="block";
-   document.getElementById("detail").style.display="none";
-  }
- },650);
-});
-["pointerup","pointerleave","pointercancel"].forEach(ev=>{
- map.addEventListener(ev,()=>clearTimeout(pressTimer));
-});
+function setTheme(v){
+ document.body.classList.toggle("night",v==="night");
+ localStorage.setItem("nbTheme",v);$("themeChoice").value=v;
+}
+setTheme(localStorage.getItem("nbTheme")||"day");
 
-function showPoint(i){
- selectedPoint=i;
- const p=points[i];
- document.getElementById("detailName").textContent=p.name;
- document.getElementById("detailAddress").textContent=p.address;
- document.getElementById("detailNote").textContent="Kurye notu: "+p.note;
- document.getElementById("detail").style.display="block";
-}
-function savePoint(){
- const name=document.getElementById("newName").value.trim();
- if(!name){alert("Nokta kodu girin.");return}
- points.push({
-  name,
-  category:document.getElementById("newCategory").value,
-  address:document.getElementById("newAddress").value,
-  note:document.getElementById("newNote").value
- });
- closeAdd();
- alert("Nokta örnek listeye eklendi.");
-}
-function closeAdd(){document.getElementById("addPanel").style.display="none"}
 function filter(cat,btn){
  selectedCategory=cat;
- document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
- btn.classList.add("active");
- searchPoints();
+ document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");renderPoints();
 }
-function searchPoints(){
- const q=document.getElementById("search").value.toLowerCase();
+function renderPoints(){
+ const q=$("search").value.toLocaleLowerCase("tr");
  let found=points.filter(p=>(selectedCategory==="Tümü"||p.category===selectedCategory)&&
- (p.name.toLowerCase().includes(q)||p.address.toLowerCase().includes(q)));
- found.sort((a,b)=>(a.name.toLowerCase()===q?-1:0)-(b.name.toLowerCase()===q?-1:0));
- document.getElementById("results").innerHTML=found.map(p=>
- `<div class="result"><b>${p.name}</b><br><small>${p.category} · ${p.address}</small></div>`
- ).join("");
+ (p.name.toLocaleLowerCase("tr").includes(q)||p.address.toLocaleLowerCase("tr").includes(q)));
+ $("points").innerHTML=found.map(p=>`<div class="result" onclick="showPoint(${points.indexOf(p)})"><b>${p.name}</b><br><small>${p.category} · ${p.address}</small></div>`).join("")||"Adres bulunamadı.";
+ $("pins").innerHTML=found.slice(0,12).map((p,i)=>{
+ let cls={Ev:"green",Fabrika:"purple","İş yeri":"orange",İnşaat:"blue"}[p.category]||"blue";
+ let x=18+(i*23)%70,y=25+(i*31)%60;
+ return `<button class="pin ${cls}" style="left:${x}%;top:${y}%" onclick="showPoint(${points.indexOf(p)})"><span>●</span></button>`;
+ }).join("");
 }
-searchPoints();
+function renderRecent(){
+ let list=[...points].sort((a,b)=>b.createdAt-a.createdAt).slice(0,10);
+ $("recentList").innerHTML=list.map(p=>`<div class="result"><b>${p.name}</b><br><small>${p.category} · ${p.address}</small></div>`).join("")||"Henüz adres eklenmedi.";
+}
+function showPoint(i){
+ let p=points[i];if(!p)return;
+ $("detailName").textContent=p.name;
+ $("detailAddress").textContent=p.category+" · "+p.address;
+ $("detailNote").textContent="Kurye notu: "+p.note;
+ showPage("detailPage");
+}
+function savePoint(){
+ let name=$("newName").value.trim();
+ if(!name){alert("Adres / yer adı girin.");return}
+ points.push({name,category:$("newCategory").value,address:$("newAddress").value,note:$("newNote").value,createdAt:Date.now()});
+ persistPoints();
+ $("newName").value=$("newAddress").value=$("newNote").value="";
+ renderPoints();showPage("mapPage");
+ alert("Adres bu cihazdaki prototipe eklendi.");
+}
+function loadRates(){
+ let saved=JSON.parse(localStorage.getItem("nbRates")||"null");
+ if(saved)rates=saved;
+ $("hourOn").checked=rates.hourOn;$("kmOn").checked=rates.kmOn;$("packageOn").checked=rates.packageOn;
+ $("hourRate").value=rates.hourRate;$("kmRate").value=rates.kmRate;$("packageRate").value=rates.packageRate;
+}
+function saveRates(){
+ rates={hourOn:$("hourOn").checked,kmOn:$("kmOn").checked,packageOn:$("packageOn").checked,
+ hourRate:Number($("hourRate").value)||0,kmRate:Number($("kmRate").value)||0,packageRate:Number($("packageRate").value)||0};
+ localStorage.setItem("nbRates",JSON.stringify(rates));updateEarnings();
+}
+function changePackages(n){packages=Math.max(0,packages+n);$("packageCount").textContent=packages;updateEarnings()}
+function updateEarnings(){
+ let hours=elapsed/3600000;
+ let h=rates.hourOn?hours*rates.hourRate:0;
+ let k=rates.kmOn?km*rates.kmRate:0;
+ let p=rates.packageOn?packages*rates.packageRate:0;
+ $("hourTotal").textContent=h.toFixed(2)+" TL";
+ $("kmTotal").textContent=k.toFixed(2)+" TL";
+ $("packageTotal").textContent=p.toFixed(2)+" TL";
+ $("earnTotal").textContent=(h+k+p).toFixed(2)+" TL";
+ $("kmValue").textContent=km.toFixed(2)+" km";
+ $("packageCount").textContent=packages;
+}
+function distance(a,b){
+ const R=6371000,rad=x=>x*Math.PI/180;
+ let dLat=rad(b.latitude-a.latitude),dLon=rad(b.longitude-a.longitude);
+ let x=Math.sin(dLat/2)**2+Math.cos(rad(a.latitude))*Math.cos(rad(b.latitude))*Math.sin(dLon/2)**2;
+ return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
+}
+function startWork(){
+ if(!navigator.geolocation){alert("Bu tarayıcı GPS konumunu desteklemiyor.");return}
+ if(!navigator.geolocation.getCurrentPosition){alert("Konum alınamıyor.");return}
+ navigator.geolocation.getCurrentPosition(pos=>{
+  km=0;packages=0;elapsed=0;lastPosition=pos.coords;startedAt=Date.now();working=true;paused=false;
+  beginGPS();beginClock();refreshWorkButtons();updateEarnings();
+ },err=>alert("GPS izni alınamadı. Telefon ayarlarından konum izni verin."),{enableHighAccuracy:true,timeout:15000});
+}
+function beginGPS(){
+ if(watchId!==null)navigator.geolocation.clearWatch(watchId);
+ watchId=navigator.geolocation.watchPosition(pos=>{
+  if(!working||paused)return;
+  let now=pos.coords;
+  if(lastPosition){
+   let d=distance(lastPosition,now);
+   if(d>5&&d<500)km+=d/1000;
+  }
+  lastPosition=now;updateEarnings();
+  $("gpsStatus").textContent="GPS aktif";
+ },err=>{$("gpsStatus").textContent="GPS sinyali bekleniyor";},{enableHighAccuracy:true,maximumAge:3000,timeout:15000});
+}
+function beginClock(){
+ clearInterval(tick);
+ tick=setInterval(()=>{
+  if(working&&!paused){elapsed+=1000;
+   let sec=Math.floor(elapsed/1000),hh=Math.floor(sec/3600),mm=Math.floor(sec%3600/60);
+   $("duration").textContent=String(hh).padStart(2,"0")+":"+String(mm).padStart(2,"0");
+   updateEarnings();
+  }
+ },1000);
+}
+function pauseWork(){
+ paused=true;
+ if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null}
+ refreshWorkButtons();$("gpsStatus").textContent="Molada";
+}
+function resumeWork(){
+ paused=false;lastPosition=null;beginGPS();refreshWorkButtons();$("gpsStatus").textContent="GPS aktif";
+}
+function stopWork(){
+ if(!confirm("Çalışmayı bitirmek istiyor musun?"))return;
+ working=false;paused=false;
+ if(watchId!==null)navigator.geolocation.clearWatch(watchId);
+ watchId=null;clearInterval(tick);
+ let total=(rates.hourOn?elapsed/3600000*rates.hourRate:0)+(rates.kmOn?km*rates.kmRate:0)+(rates.packageOn?packages*rates.packageRate:0);
+ history.unshift({date:new Date().toLocaleDateString("tr-TR"),km:km.toFixed(2),hours:(elapsed/3600000).toFixed(2),packages,total:total.toFixed(2)});
+ localStorage.setItem("nbHistory",JSON.stringify(history));
+ $("gpsStatus").textContent="Tamamlandı";
+ refreshWorkButtons();renderHistory();
+}
+function refreshWorkButtons(){
+ $("startBtn").classList.toggle("hidden",working);
+ $("pauseBtn").classList.toggle("hidden",!working||paused);
+ $("resumeBtn").classList.toggle("hidden",!working||!paused);
+ $("stopBtn").classList.toggle("hidden",!working);
+}
+function renderHistory(){
+ $("historyList").innerHTML=history.slice(0,30).map(x=>`<div class="result"><b>${x.date}</b><br><small>${x.km} km · ${x.hours} saat · ${x.packages} paket · ${x.total} TL</small></div>`).join("")||"Henüz tamamlanmış çalışma kaydı yok.";
+}
+$("map").addEventListener("pointerdown",e=>{
+ if(e.target.closest(".pin"))return;
+ clearTimeout(window.longPress);
+ longPress=setTimeout(()=>{
+  chosenLocation=null;
+  $("addButton").classList.remove("hidden");
+ },700);
+});
+["pointerup","pointerleave","pointercancel"].forEach(ev=>$("map").addEventListener(ev,()=>clearTimeout(window.longPress)));
+$("addButton").addEventListener("click",()=>showPage("addPage"));
+loadRates();renderPoints();renderRecent();renderHistory();updateEarnings();
 </script>
 </body>
-   </html>
-   
+</html>
