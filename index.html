@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NoktaBul</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#172033}
+header{padding:17px 16px 10px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:27px;font-weight:800;color:#0866dc}
+.logo span{color:#f04444}
+.sub{font-size:11px;color:#687386;margin-top:3px}
+.search{margin:12px 14px;padding:14px;border:1px solid #ddd;border-radius:30px;display:flex;gap:10px;box-shadow:0 2px 8px #ddd}
+.search input{border:0;outline:0;font-size:15px;width:100%}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:5px 14px 13px}
+.cat{border:1px solid #ddd;background:white;border-radius:22px;padding:10px 15px;white-space:nowrap;font-size:13px}
+.cat.active{background:#0866dc;color:white}
+.map{height:48vh;min-height:310px;position:relative;overflow:hidden;background:#e9eee9;touch-action:pan-y}
+.map svg{width:100%;height:100%;position:absolute}
+.road{fill:none;stroke:white;stroke-width:9}
+.road2{fill:none;stroke:#f8d96b;stroke-width:4}
+.area{fill:#d4edcf}
+.pin{position:absolute;border:0;border-radius:50% 50% 50% 0;transform:translate(-50%,-50%) rotate(-45deg);width:39px;height:39px;color:white;font-size:17px;box-shadow:0 2px 5px #777}
+.pin span{display:block;transform:rotate(45deg)}
+.green{background:#16a34a}.purple{background:#9333ea}.orange{background:#f28b18}.blue{background:#0876e8}.red{background:#e53945}
+.my-location{position:absolute;left:51%;top:55%;width:20px;height:20px;background:#0876e8;border:4px solid white;border-radius:50%;box-shadow:0 0 0 12px #1683e533}
+.map-help{position:absolute;top:12px;left:12px;background:white;padding:8px 12px;border-radius:20px;font-size:11px;color:#555}
+.map-control{position:absolute;right:12px;bottom:15px;background:white;border-radius:30px;padding:12px;box-shadow:0 2px 6px #aaa}
+#detail{padding:16px;display:none;border-radius:20px 20px 0 0;box-shadow:0 -2px 10px #ddd}
+.note{background:#f4f6fa;padding:12px;border-radius:12px;margin:12px 0;font-size:14px}
+button{cursor:pointer}
+.primary{background:#0866dc;color:white;border:0;border-radius:12px;padding:13px;font-weight:bold}
+.secondary{background:white;border:1px solid #ddd;border-radius:12px;padding:12px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:10px 3px 17px}
+.bottom button{border:0;background:none;font-size:11px;color:#596273}
+.bottom b{display:block;font-size:21px;margin-bottom:4px}
+#addPanel{display:none;padding:16px;background:#fff}
+#addPanel input,#addPanel select,#addPanel textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:6px 0 12px;font-size:15px}
+label{font-size:13px;font-weight:bold}
+#results{padding:0 15px}
+.result{padding:12px;border-bottom:1px solid #eee}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo"><span>●</span> NoktaBul</div>
+  <div class="sub">Kurye Nokta ve Harita Rehberi</div>
+ </div>
+ <select id="role" onchange="changeRole()" style="padding:8px;border:1px solid #ddd;border-radius:10px">
+  <option value="kurye">Kurye</option>
+  <option value="editor">Editör</option>
+  <option value="admin">Yönetici</option>
+ </select>
+</header>
+
+<div class="search">
+ <span>🔍</span>
+ <input id="search" placeholder="Konum, site veya nokta kodu ara..." oninput="searchPoints()">
+</div>
+
+<div class="categories">
+ <button class="cat active" onclick="filter('Tümü',this)">Tümü</button>
+ <button class="cat" onclick="filter('Site',this)">🏢 Site</button>
+ <button class="cat" onclick="filter('Plaza',this)">🏙 Plaza</button>
+ <button class="cat" onclick="filter('AVM',this)">🛍 AVM</button>
+ <button class="cat" onclick="filter('Depo',this)">📦 Depo</button>
+</div>
+
+<div id="results"></div>
+
+<div class="map" id="map">
+ <svg viewBox="0 0 400 500" preserveAspectRatio="none">
+  <rect width="400" height="500" fill="#e9eee9"/>
+  <path class="area" d="M0 0H90L120 100 40 170 0 120Z M280 0H400V150L340 190Z M0 350L90 310 140 500H0Z M300 340L400 300V500H320Z"/>
+  <path class="road" d="M-20 100L420 380 M-20 260L420 70 M70 -20L200 520 M330 -20L180 520 M-20 420L420 210"/>
+  <path class="road2" d="M-20 100L420 380 M-20 260L420 70"/>
+  <path class="road" d="M0 190L400 190 M0 310L400 310 M100 0L100 500 M260 0L260 500"/>
+  <text x="160" y="245" font-size="22" fill="#475569" font-weight="bold">ANKARA</text>
+  <text x="175" y="270" font-size="13" fill="#64748b">Çankaya</text>
+ </svg>
+ <div class="map-help">Haritada uzun basarak konum seç</div>
+ <button class="pin green" style="left:25%;top:30%" onclick="showPoint(0)"><span>▦</span></button>
+ <button class="pin purple" style="left:68%;top:22%" onclick="showPoint(1)"><span>▦</span></button>
+ <button class="pin orange" style="left:79%;top:58%" onclick="showPoint(2)"><span>▣</span></button>
+ <button class="pin blue" style="left:28%;top:68%" onclick="showPoint(3)"><span>⌂</span></button>
+ <button class="pin red" style="left:55%;top:76%" onclick="showPoint(0)"><span>▦</span></button>
+ <div class="my-location"></div>
+ <div class="map-control">◎</div>
+</div>
+
+<div id="detail">
+ <h3 id="detailName">Akasya Sitesi</h3>
+ <div id="detailAddress">Çankaya / Ankara</div>
+ <div class="note" id="detailNote">Kurye notu: Arka kapı kullanılabilir.</div>
+ <button class="primary" onclick="alert('Gerçek navigasyon sonraki aşamada bağlanacak.')">➤ Yol Tarifi Başlat</button>
+ <button class="secondary" onclick="document.getElementById('detail').style.display='none'">Kapat</button>
+</div>
+
+<div id="addPanel">
+ <h3>📍 Yeni Nokta Ekle</h3>
+ <label>Nokta adı / kodu</label>
+ <input id="newName" placeholder="Örn. A-125">
+ <label>Kategori</label>
+ <select id="newCategory">
+  <option>Site</option><option>Plaza</option><option>AVM</option><option>Depo</option><option>Diğer</option>
+ </select>
+ <label>Adres / işletme adı</label>
+ <input id="newAddress" placeholder="Adres bilgisi">
+ <label>Kurye notu</label>
+ <textarea id="newNote" placeholder="Giriş, güvenlik, park yeri..."></textarea>
+ <button class="primary" onclick="savePoint()">Noktayı Kaydet</button>
+ <button class="secondary" onclick="closeAdd()">İptal</button>
+</div>
+
+<nav class="bottom">
+ <button><b>🗺</b>Harita</button>
+ <button onclick="alert('Yakındaki noktalar sonraki aşamada')"><b>📍</b>Yakınımda</button>
+ <button onclick="alert('Favoriler sonraki aşamada')"><b>☆</b>Favoriler</button>
+ <button onclick="alert('Profil sonraki aşamada')"><b>♙</b>Profil</button>
+</nav>
+
+<script>
+let points=[
+ {name:"A-125",category:"Site",address:"Akasya Sitesi, Çankaya",note:"Arka kapı kullanılabilir."},
+ {name:"P-210",category:"Plaza",address:"Kızılay, Ankara",note:"Güvenlikten giriş yapılır."},
+ {name:"AVM-01",category:"AVM",address:"Ankara",note:"Yükleme kapısını kullan."},
+ {name:"S-100",category:"Site",address:"Çankaya, Ankara",note:"Otopark girişi mevcut."}
+];
+let selectedCategory="Tümü",selectedPoint=null,pressTimer=null,longPressed=false;
+
+function changeRole(){
+ document.getElementById("map").style.touchAction="none";
+}
+const map=document.getElementById("map");
+map.addEventListener("pointerdown",e=>{
+ longPressed=false;
+ pressTimer=setTimeout(()=>{
+  longPressed=true;
+  if(document.getElementById("role").value==="kurye"){
+   alert("Nokta ekleme yetkiniz bulunmuyor.");
+  }else{
+   document.getElementById("addPanel").style.display="block";
+   document.getElementById("detail").style.display="none";
+  }
+ },650);
+});
+["pointerup","pointerleave","pointercancel"].forEach(ev=>{
+ map.addEventListener(ev,()=>clearTimeout(pressTimer));
+});
+
+function showPoint(i){
+ selectedPoint=i;
+ const p=points[i];
+ document.getElementById("detailName").textContent=p.name;
+ document.getElementById("detailAddress").textContent=p.address;
+ document.getElementById("detailNote").textContent="Kurye notu: "+p.note;
+ document.getElementById("detail").style.display="block";
+}
+function savePoint(){
+ const name=document.getElementById("newName").value.trim();
+ if(!name){alert("Nokta kodu girin.");return}
+ points.push({
+  name,
+  category:document.getElementById("newCategory").value,
+  address:document.getElementById("newAddress").value,
+  note:document.getElementById("newNote").value
+ });
+ closeAdd();
+ alert("Nokta örnek listeye eklendi.");
+}
+function closeAdd(){document.getElementById("addPanel").style.display="none"}
+function filter(cat,btn){
+ selectedCategory=cat;
+ document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");
+ searchPoints();
+}
+function searchPoints(){
+ const q=document.getElementById("search").value.toLowerCase();
+ let found=points.filter(p=>(selectedCategory==="Tümü"||p.category===selectedCategory)&&
+ (p.name.toLowerCase().includes(q)||p.address.toLowerCase().includes(q)));
+ found.sort((a,b)=>(a.name.toLowerCase()===q?-1:0)-(b.name.toLowerCase()===q?-1:0));
+ document.getElementById("results").innerHTML=found.map(p=>
+ `<div class="result"><b>${p.name}</b><br><small>${p.category} · ${p.address}</small></div>`
+ ).join("");
+}
+searchPoints();
+</script>
+</body>
+   </html>
+   
