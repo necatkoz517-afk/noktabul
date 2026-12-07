@@ -153,6 +153,11 @@ const darkStyles=[
 ];
 function initMap(){
  map=new google.maps.Map($("map"),{center:{lat:39.9208,lng:32.8541},zoom:14,mapTypeControl:false,streetViewControl:false,fullscreenControl:true,gestureHandling:"greedy",styles:localStorage.getItem("nbTheme")==="night"?darkStyles:[]});
+ new google.maps.Marker({
+  position:{lat:39.9208,lng:32.8541},
+  map:map,
+  title:"TEST PİNİ"
+});
  $("mapStatus").textContent="Haritaya dokunarak nokta seçebilirsin.";
  map.addListener("click",e=>selectLocation(e.latLng.lat(),e.latLng.lng()));
  drawSavedMarkers();
