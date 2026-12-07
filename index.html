@@ -196,13 +196,26 @@ function locateUser(centerMap){
  },{enableHighAccuracy:true,timeout:20000,maximumAge:0});
 }
 function drawSavedMarkers(){
- markers.forEach(m=>m.setMap(null));markers=[];
- points.forEach((p,i)=>{
-  if(typeof p.lat!=="number"||typeof p.lng!=="number")return;
-  const color={Ev:"#16a34a",Fabrika:"#9333ea","İş yeri":"#f28b18",İnşaat:"#0876e8"}[p.category]||"#0876e8";
-  const m=new google.maps.Marker({position:{lat:p.lat,lng:p.lng},map,title:p.name,icon:{path:google.maps.SymbolPath.BACKWARD_CLOSED_ARROW,scale:6,fillColor:color,fillOpacity:1,strokeColor:"#fff",strokeWeight:1}});
-  m.addListener("click",()=>showPoint(i));markers.push(m);
- });
+  markers.forEach(m=>m.setMap(null));
+  markers=[];
+
+  points.forEach((p,i)=>{
+    const lat=Number(p.lat);
+    const lng=Number(p.lng);
+
+    if(!Number.isFinite(lat)||!Number.isFinite(lng))return;
+    if(lat===0||lng===0)return;
+
+    const marker=new google.maps.Marker({
+      position:{lat:lat,lng:lng},
+      map:map,
+      title:p.name,
+      visible:true
+    });
+
+    marker.addListener("click",()=>showPoint(i));
+    markers.push(marker);
+  });
 }
 function filter(cat,btn){selectedCategory=cat;document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));btn.classList.add("active");renderPoints();}
 function renderPoints(){
