@@ -196,27 +196,51 @@ function locateUser(centerMap){
  },{enableHighAccuracy:true,timeout:20000,maximumAge:0});
 }
 function drawSavedMarkers(){
+  if(!map || !google || !google.maps) return;
+
   markers.forEach(m=>m.setMap(null));
   markers=[];
 
   points.forEach((p,i)=>{
-    const lat=Number(p.lat);
-    const lng=Number(p.lng);
+    const lat=Number(p.lat ?? p.latitude);
+    const lng=Number(p.lng ?? p.longitude);
 
-    if(!Number.isFinite(lat)||!Number.isFinite(lng))return;
-    if(lat===0||lng===0)return;
+    if(!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+    if(lat===0 || lng===0) return;
+
+    const colors={
+      "Ev":"#16a34a",
+      "Fabrika":"#9333ea",
+      "İş yeri":"#f28b18",
+      "İnşaat":"#0876e8"
+    };
+
+    const color=colors[p.category] || "#0876e8";
 
     const marker=new google.maps.Marker({
       position:{lat:lat,lng:lng},
       map:map,
-      title:p.name,
-      visible:true
+      title:p.name || "Kayıtlı adres",
+      visible:true,
+      clickable:true,
+      zIndex:1000+i,
+      icon:{
+        path:google.maps.SymbolPath.CIRCLE,
+        scale:12,
+        fillColor:color,
+        fillOpacity:1,
+        strokeColor:"#ffffff",
+        strokeWeight:3
+      }
     });
 
-    marker.addListener("click",()=>showPoint(i));
+    marker.addListener("click",()=>{
+      showPoint(i);
+    });
+
     markers.push(marker);
   });
-}
+ }
 function filter(cat,btn){selectedCategory=cat;document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));btn.classList.add("active");renderPoints();}
 function renderPoints(){
  const q=$("search").value.toLocaleLowerCase("tr");
