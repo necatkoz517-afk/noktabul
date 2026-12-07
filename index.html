@@ -194,14 +194,8 @@ function locateUser(centerMap){
   if(currentMarker)currentMarker.setMap(null);
   currentMarker=new google.maps.Marker({position:loc,map,title:"Mevcut konumum",icon:{path:google.maps.SymbolPath.CIRCLE,scale:9,fillColor:"#0876e8",fillOpacity:1,strokeColor:"#fff",strokeWeight:3}});
   if(centerMap)map.setCenter(loc);map.setZoom(16);
-  $("mapStatus").textContent="Mevcut konum gösteriliyor.";
- },err=>{
-  const messages={1:"Konum izni reddedildi. Telefon ayarlarından Chrome için kesin konumu aç.",2:"Konum bulunamadı. Telefonun konum hizmetini kontrol et.",3:"Konum isteği zaman aşımına uğradı. Yeniden dene."};
-  $("mapStatus").textContent=messages[err.code]||"Konum alınamadı. Haritayı elle kullanabilirsin.";
- },{enableHighAccuracy:true,timeout:20000,maximumAge:0});
-}
-function drawSavedMarkers(){
-  if(!map || !google || !google.maps) return;
+  function drawSavedMarkers(){
+  if(!map || !window.google || !window.google.maps) return;
 
   markers.forEach(m=>m.setMap(null));
   markers=[];
@@ -211,16 +205,7 @@ function drawSavedMarkers(){
     const lng=Number(p.lng ?? p.longitude);
 
     if(!Number.isFinite(lat) || !Number.isFinite(lng)) return;
-    if(lat===0 || lng===0) return;
-
-    const colors={
-      "Ev":"#16a34a",
-      "Fabrika":"#9333ea",
-      "İş yeri":"#f28b18",
-      "İnşaat":"#0876e8"
-    };
-
-    const color=colors[p.category] || "#0876e8";
+    if(lat < -90 || lat > 90 || lng < -180 || lng > 180) return;
 
     const marker=new google.maps.Marker({
       position:{lat:lat,lng:lng},
@@ -228,7 +213,7 @@ function drawSavedMarkers(){
       title:p.name || "Kayıtlı adres",
       visible:true,
       clickable:true,
-      zIndex:1000+i,
+      animation:google.maps.Animation.DROP
     });
 
     marker.addListener("click",()=>{
