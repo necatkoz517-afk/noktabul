@@ -229,14 +229,6 @@ function drawSavedMarkers(){
       visible:true,
       clickable:true,
       zIndex:1000+i,
-      icon:{
-        path:google.maps.SymbolPath.CIRCLE,
-        scale:12,
-        fillColor:color,
-        fillOpacity:1,
-        strokeColor:"#ffffff",
-        strokeWeight:3
-      }
     });
 
     marker.addListener("click",()=>{
